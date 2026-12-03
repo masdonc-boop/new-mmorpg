@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riftlands: Age of Hearths</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="plates"></div>
+  <div id="floaters"></div>
+
+  <!-- ============ login / character creation ============ -->
+  <div id="login" class="screen">
+    <div class="login-box">
+      <div class="logo"><span class="logo-main">RIFTLANDS</span><span class="logo-sub">Age of Hearths</span></div>
+      <p class="lore">A thousand years after the Sundering tore the sky, the Waygate has opened again. You are among the first to return.
+        Kindle the Hearths. Raise villages into cities. Defend them, or burn your rivals' to the ground. The world remembers what you build.</p>
+      <form id="loginForm" autocomplete="off">
+        <input id="lname" placeholder="Character name" maxlength="16" autofocus>
+        <input id="lpass" type="password" placeholder="Password (new names are registered automatically)">
+        <button type="submit" class="btn big">Enter the Riftlands</button>
+      </form>
+      <div id="loginErr" class="err"></div>
+    </div>
+  </div>
+  <div id="create" class="screen hidden">
+    <div class="create-box">
+      <h1>Forge your legend</h1>
+      <div class="create-cols">
+        <div>
+          <h3>Primary archetype <small>your role and abilities</small></h3>
+          <div id="primaryList" class="arch-grid"></div>
+        </div>
+        <div>
+          <h3>Secondary archetype <small>augments every ability</small></h3>
+          <div id="secondaryList" class="arch-grid"></div>
+        </div>
+      </div>
+      <div class="create-summary">
+        <div id="classPreview"></div>
+        <div>
+          <h3>Colors</h3>
+          <div id="colorList" class="colors"></div>
+        </div>
+      </div>
+      <button id="createBtn" class="btn big">Step through the Waygate</button>
+      <div id="createErr" class="err"></div>
+    </div>
+  </div>
+  <div id="loading" class="screen hidden"><div class="loading-text">Building the world…</div></div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="playerFrame" class="frame">
+      <div class="pf-head"><span id="pfIcon" class="pf-icon"></span><div><div id="pfName" class="pf-name"></div><div id="pfClass" class="pf-class"></div></div><span id="pfLvl" class="pf-lvl"></span></div>
+      <div class="bar hp"><div class="fill"></div><div class="shield"></div><span></span></div>
+      <div class="bar mp"><div class="fill"></div><span></span></div>
+      <div id="pfFlag" class="flag"></div>
+      <div id="buffs" class="buffs"></div>
+    </div>
+    <div id="partyFrames"></div>
+    <div id="targetFrame" class="frame hidden">
+      <div class="tf-head"><span id="tfName"></span><span id="tfLvl" class="pf-lvl"></span></div>
+      <div class="bar hp"><div class="fill"></div><span></span></div>
+      <div id="tfInfo" class="tf-info"></div>
+      <div id="tfCast" class="bar cast hidden"><div class="fill"></div><span></span></div>
+    </div>
+    <div id="zoneLabel"></div>
+    <div id="minimapWrap">
+      <canvas id="minimap" width="190" height="190"></canvas>
+      <div id="clock"></div>
+      <div id="coords"></div>
+      <div class="mm-buttons">
+        <button data-win="map" title="World map (M)">🗺️</button>
+        <button data-win="char" title="Character (C)">🧝</button>
+        <button data-win="inv" title="Bags (I)">🎒</button>
+        <button data-win="town" title="Settlement (H)">🏰</button>
+        <button data-win="quests" title="Quests (L)">📜</button>
+        <button data-win="social" title="Party & Guild (O)">👥</button>
+        <button data-win="help" title="Help (F1)">❔</button>
+      </div>
+    </div>
+    <div id="tracker"></div>
+    <div id="castbar" class="bar cast hidden"><div class="fill"></div><span></span></div>
+    <div id="hotbar"></div>
+    <div id="xpbar"><div class="fill"></div><div class="debt"></div><span></span></div>
+    <div id="chat">
+      <div id="chatLog"></div>
+      <input id="chatInput" maxlength="240" placeholder="Press Enter to chat · /help for commands">
+    </div>
+    <div id="hint" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="announce"></div>
+    <div id="invitePrompt" class="frame hidden"></div>
+    <div id="death" class="hidden"><div class="death-box"><h1>You have fallen</h1><p id="deathInfo"></p><div id="deathOpts"></div></div></div>
+    <div id="tooltip" class="hidden"></div>
+  </div>
+  <div id="windows"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

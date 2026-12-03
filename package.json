@@ -1,0 +1,16 @@
+{
+  "name": "riftlands",
+  "version": "0.1.0",
+  "description": "Riftlands: Age of Hearths - a browser MMORPG with living, growing settlements",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "DEV=1 node server/index.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.18.0"
+  }
+}
